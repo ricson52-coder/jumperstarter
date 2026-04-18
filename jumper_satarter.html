@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producto Pro - Oferta Especial</title>
+    <script src="https://tailwindcss.com"></script>
+    <style>
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .float-img { animation: float 3s ease-in-out infinite; }
+        
+        .marquee { display: flex; overflow: hidden; user-select: none; gap: 2rem; }
+        .marquee-content { flex-shrink: 0; display: flex; justify-content: space-around; min-width: 100%; gap: 2rem; animation: scroll 20s linear infinite; }
+        @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+        @keyframes pulse-custom {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(22, 163, 74, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+        }
+        .animate-pulse-custom { animation: pulse-custom 2s infinite; }
+    </style>
+</head>
+<body class="bg-black text-white font-sans scroll-smooth">
+
+    <!-- HERO PRINCIPAL -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-gray-900 to-black px-6 py-20">
+        <div class="flex justify-center gap-4 mb-12">
+            <img src="https://placeholder.com" alt="Producto 1" class="float-img w-28 md:w-48 shadow-2xl rounded-lg border-2 border-orange-500">
+            <img src="https://placeholder.com" alt="Producto 2" class="float-img w-28 md:w-48 shadow-2xl rounded-lg border-2 border-red-600" style="animation-delay: 0.5s;">
+            <img src="https://placeholder.com" alt="Producto 3" class="float-img w-28 md:w-48 shadow-2xl rounded-lg border-2 border-orange-500" style="animation-delay: 1s;">
+        </div>
+        <h1 class="text-4xl md:text-7xl font-black text-center uppercase tracking-tighter mb-6">
+            Potencia <span class="text-orange-500">Sin Límites</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-400 mb-8 text-center max-w-2xl">Lleva tu rendimiento al siguiente nivel con la tecnología más avanzada del mercado.</p>
+        <a href="#pedido" class="bg-orange-600 hover:bg-red-600 text-white font-bold py-4 px-10 rounded-full transition duration-300 transform hover:scale-105 shadow-lg">
+            ¡ORDENA AHORA!
+        </a>
+    </section>
+
+    <!-- CONTADOR DE URGENCIA -->
+    <section class="bg-black py-8 border-y border-orange-500/20">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <p class="text-red-500 font-bold uppercase tracking-widest text-sm mb-4 animate-pulse">
+                ⚠️ ¡Oferta por tiempo limitado! El precio subirá en:
+            </p>
+            <div class="flex justify-center gap-4 text-white">
+                <div class="flex flex-col"><span id="hours" class="text-4xl md:text-6xl font-black bg-gray-900 px-4 py-2 rounded-lg border-b-4 border-orange-500">00</span><span class="text-[10px] uppercase mt-2 text-gray-500">Horas</span></div>
+                <span class="text-4xl md:text-6xl font-black text-orange-500">:</span>
+                <div class="flex flex-col"><span id="minutes" class="text-4xl md:text-6xl font-black bg-gray-900 px-4 py-2 rounded-lg border-b-4 border-orange-500">00</span><span class="text-[10px] uppercase mt-2 text-gray-500">Minutos</span></div>
+                <span class="text-4xl md:text-6xl font-black text-orange-500">:</span>
+                <div class="flex flex-col"><span id="seconds" class="text-4xl md:text-6xl font-black bg-gray-900 px-4 py-2 rounded-lg border-b-4 border-orange-500">00</span><span class="text-[10px] uppercase mt-2 text-gray-500">Segundos</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BARRA DE CARACTERÍSTICAS (MARQUEE) -->
+    <div class="bg-orange-500 py-4 border-b-4 border-black overflow-hidden">
+        <div class="marquee">
+            <div class="marquee-content text-black font-black uppercase text-xl">
+                <span>⚡ Potencia Extrema</span> <span>📱 Pantalla LCD HD</span> <span>🛡️ Seguridad Máxima</span> <span>🔋 Carga USB-C</span> <span>🚀 Respuesta Instantánea</span> <span>📦 Kit Completo</span>
+            </div>
+            <div class="marquee-content text-black font-black uppercase text-xl" aria-hidden="true">
+                <span>⚡ Potencia Extrema</span> <span>📱 Pantalla LCD HD</span> <span>🛡️ Seguridad Máxima</span> <span>🔋 Carga USB-C</span> <span>🚀 Respuesta Instantánea</span> <span>📦 Kit Completo</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TARJETAS DE BENEFICIOS -->
+    <section class="py-20 px-6 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gray-900 p-8 rounded-2xl border-l-4 border-orange-500 hover:bg-gray-800 transition">
+            <h3 class="text-orange-500 font-bold text-2xl mb-2">⚡ Potencia Bruta</h3>
+            <p class="text-gray-400">Motor de alto rendimiento diseñado para trabajos pesados sin esfuerzo.</p>
+        </div>
+        <div class="bg-gray-900 p-8 rounded-2xl border-l-4 border-red-600 hover:bg-gray-800 transition">
+            <h3 class="text-red-600 font-bold text-2xl mb-2">📱 Pantalla LCD</h3>
+            <p class="text-gray-400">Monitoreo en tiempo real de batería y niveles de intensidad.</p>
+        </div>
+        <div class="bg-gray-900 p-8 rounded-2xl border-l-4 border-orange-500 hover:bg-gray-800 transition">
+            <h3 class="text-orange-500 font-bold text-2xl mb-2">🛡️ Seguridad Pro</h3>
+            <p class="text-gray-400">Sistemas de protección contra sobrecalentamiento y bloqueos.</p>
+        </div>
+        <div class="bg-gray-900 p-8 rounded-2xl border-l-4 border-red-600 hover:bg-gray-800 transition">
+            <h3 class="text-red-600 font-bold text-2xl mb-2">📦 Kit Completo</h3>
+            <p class="text-gray-400">Incluye todos los accesorios necesarios para empezar de inmediato.</p>
+        </div>
+        <div class="bg-gray-900 p-8 rounded-2xl border-l-4 border-orange-500 hover:bg-gray-800 transition">
+            <h3 class="text-orange-500 font-bold text-2xl mb-2">🔋 Carga USB</h3>
+            <p class="text-gray-400">Compatible con cualquier puerto USB para máxima comodidad.</p>
+        </div>
+        <div class="bg-gray-900 p-8 rounded-2xl border-l-4 border-red-600 hover:bg-gray-800 transition">
+            <h3 class="text-red-600 font-bold text-2xl mb-2">🚀 Respuesta Rápida</h3>
+            <p class="text-gray-400">Encendido instantáneo y control de precisión milimétrica.</p>
+        </div>
+    </section>
+
+    <!-- PASO A PASO -->
+    <section class="py-20 px-6 bg-zinc-950">
+        <h2 class="text-4xl font-bold text-center mb-16 uppercase">Cómo Funciona</h2>
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="text-center"><div class="text-6xl font-black text-orange-500 mb-4">01</div><h4 class="font-bold mb-2">Carga</h4><p class="text-sm text-gray-500">Conecta vía USB hasta carga completa.</p></div>
+            <div class="text-center"><div class="text-6xl font-black text-red-600 mb-4">02</div><h4 class="font-bold mb-2">Configura</h4><p class="text-sm text-gray-500">Ajusta el nivel en la pantalla LCD.</p></div>
+            <div class="text-center"><div class="text-6xl font-black text-orange-500 mb-4">03</div><h4 class="font-bold mb-2">Aplica</h4><p class="text-sm text-gray-500">Utiliza el accesorio adecuado del kit.</p></div>
+            <div class="text-center"><div class="text-6xl font-black text-red-600 mb-4">04</div><h4 class="font-bold mb-2">Listo</h4><p class="text-sm text-gray-500">Disfruta de resultados profesionales.</p></div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE PEDIDOS -->
+    <section id="pedido" class="py-20 px-6 bg-gray-900 border-t border-orange-500/30">
+        <div class="mx-auto max-w-4xl bg-black p-8 md:p-12 rounded-3xl border border-gray-800 shadow-2xl">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-5xl font-black text-white uppercase mb-4">Haz tu <span class="text-orange-500">Pedido Hoy</span></h2>
+                <p class="text-gray-400 italic">Pago contra entrega en toda Colombia 🇨🇴</p>
+            </div>
+            <form id="orderForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col">
+                    <label class="text-orange-500 font-bold mb-2 uppercase text-sm">Nombre Completo</label>
+                    <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required class="bg-gray-900 border border-gray-700 rounded-lg p-4 text-white focus:border-orange-500 outline-none">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-orange-500 font-bold mb-2 uppercase text-sm">Teléfono</label>
+                    <input type="tel" id="tel" placeholder="Ej: 311 324 5913" required class="bg-gray-900 border border-gray-700 rounded-lg p-4 text-white focus:border-orange-500 outline-none">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-orange-500 font-bold mb-2 uppercase text-sm">Ciudad</label>
+                    <input type="text" id="ciudad" placeholder="Ej: Medellín" required class="bg-gray-900 border border-gray-700 rounded-lg p-4 text-white focus:border-orange-500 outline-none">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-orange-500 font-bold mb-2 uppercase text-sm">Dirección</label>
+                    <input type="text" id="dir" placeholder="Calle, Carrera, Apto..." required class="bg-gray-900 border border-gray-700 rounded-lg p-4 text-white focus:border-orange-500 outline-none">
+                </div>
+                <div class="flex flex-col md:col-span-2">
+                    <label class="text-orange-500 font-bold mb-2 uppercase text-sm">Cantidad</label>
+                    <select id="cant" class="bg-gray-900 border border-gray-700 rounded-lg p-4 text-white focus:border-orange-500 outline-none">
+                        <option value="1">1 Unidad - Precio Normal</option>
+                        <option value="2">2 Unidades - Descuento 10%</option>
+                        <option value="3">3 Unidades - Envío Gratis</option>
+                    </select>
+                </div>
+                <button type="submit" class="md:col-span-2 w-full bg-orange-600 hover:bg-red-600 text-white font-black py-5 rounded-xl text-xl uppercase transition-all transform hover:scale-105 shadow-xl">
+                    Confirmar mi pedido 🚀
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER CTA -->
+    <footer class="bg-orange-600 py-16 px-6 text-center">
+        <h2 class="text-4xl font-black text-black mb-6 uppercase">¿Dudas? Habla con un experto</h2>
+        <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+            <a href="tel:+573113245913" class="bg-black text-white px-8 py-4 rounded-xl font-bold text-lg flex items-center gap-2 hover:bg-gray-900 transition-all shadow-xl">📞 +57 311 324 5913</a>
+            <a href="https://wa.me" class="bg-green-600 text-white px-8 py-4 rounded-xl font-bold text-lg flex items-center gap-2 hover:bg-green-700 transition-all shadow-xl animate-pulse-custom">💬 WhatsApp Directo</a>
+        </div>
+    </footer>
+
+    <script>
+        // LÓGICA DEL CONTADOR (24 HORAS)
+        let tiempo = 
